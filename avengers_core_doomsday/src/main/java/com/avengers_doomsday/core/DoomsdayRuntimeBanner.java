@@ -1,4 +1,4 @@
-package com.avengers.doomsday.core;
+package com.avengers_doomsday.core;
 
 import java.io.DataInputStream;
 import java.io.InputStream;

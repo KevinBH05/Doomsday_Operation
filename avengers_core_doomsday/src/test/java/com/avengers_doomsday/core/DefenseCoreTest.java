@@ -1,4 +1,4 @@
-package com.avengers.doomsday.core;
+package com.avengers_doomsday.core;
 
 import org.junit.Before;
 import org.junit.Ignore;

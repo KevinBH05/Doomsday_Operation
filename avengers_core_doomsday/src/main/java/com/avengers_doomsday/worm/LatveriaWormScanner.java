@@ -1,4 +1,4 @@
-package com.avengers.doomsday.worm;
+package com.avengers_doomsday.worm;
 
 import java.util.Arrays;
 import java.util.List;

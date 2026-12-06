@@ -1,9 +1,12 @@
 ---
 type: specs.openrewrite.org/v1beta/recipe
-name: com.avengers.doomsday.NeutralizeDoomSabotage
-displayName: Neutraliza el sabotaje manual de Doom en DefenseCore
-description: Renombra el método legado inyectado por el Latveria-Worm para forzar su auditoría y contención.
+name: com.avengers_doomsday.ModernizeDoomCore
+displayName: Moderniza avengers-core a Java 21, JUnit 5 y neutraliza el sabotaje de Doom
+description: Actualiza la versión de Java en el build, migra los tests a JUnit 5 y renombra el método legado.
 recipeList:
+  - org.openrewrite.java.migrate.UpgradeJavaVersion:
+      version: 21
+  - org.openrewrite.java.testing.junit5.JUnit4to5Migration
   - org.openrewrite.java.ChangeMethodName:
-      methodPattern: com.avengers.doomsday.core.DefenseCore injectLatveriaPayloadLegacy(java.lang.String)
+      methodPattern: com.avengers_doomsday.core.DefenseCore injectLatveriaPayloadLegacy(java.lang.String)
       newMethodName: quarantineLatveriaPayload

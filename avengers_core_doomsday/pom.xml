@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.avengers.doomsday</groupId>
+    <groupId>com.avengers_doomsday</groupId>
     <artifactId>avengers-core</artifactId>
     <version>1.8.0-LEGACY</version>
 
@@ -41,7 +41,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>3.13.0</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -51,7 +51,7 @@
                     <archive>
                         <manifest>
                             <addClasspath>true</addClasspath>
-                            <mainClass>com.avengers.doomsday.core.DoomsdayRuntimeBanner</mainClass>
+                            <mainClass>com.avengers_doomsday.core.DoomsdayRuntimeBanner</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -59,29 +59,27 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
+                <version>3.5.4</version>
             </plugin>
             <plugin>
                 <groupId>org.openrewrite.maven</groupId>
                 <artifactId>rewrite-maven-plugin</artifactId>
-                <version>5.46.0</version>
+                <version>6.46.1</version>
                 <configuration>
                     <activeRecipes>
-                        <recipe>org.openrewrite.java.migrate.UpgradeToJava21</recipe>
-                        <recipe>org.openrewrite.java.testing.junit5.JUnit4to5Migration</recipe>
-                        <recipe>com.avengers.doomsday.NeutralizeDoomSabotage</recipe>
+                        <recipe>com.avengers_doomsday.ModernizeDoomCore</recipe>
                     </activeRecipes>
                 </configuration>
                 <dependencies>
                     <dependency>
                         <groupId>org.openrewrite.recipe</groupId>
                         <artifactId>rewrite-migrate-java</artifactId>
-                        <version>2.30.0</version>
+                        <version>3.42.0</version>
                     </dependency>
                     <dependency>
                         <groupId>org.openrewrite.recipe</groupId>
                         <artifactId>rewrite-testing-frameworks</artifactId>
-                        <version>2.24.0</version>
+                        <version>3.44.0</version>
                     </dependency>
                 </dependencies>
             </plugin>
