@@ -67,7 +67,9 @@
                 <version>6.46.1</version>
                 <configuration>
                     <activeRecipes>
-                        <recipe>com.avengers_doomsday.ModernizeDoomCore</recipe>
+                        <recipe>org.openrewrite.java.migrate.UpgradeToJava21</recipe>
+                        <recipe>org.openrewrite.java.testing.junit5.JUnit4to5Migration</recipe>
+                        <recipe>com.avengers_doomsday.NeutralizeDoomSabotage</recipe>
                     </activeRecipes>
                 </configuration>
                 <dependencies>
