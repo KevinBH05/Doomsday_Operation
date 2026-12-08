@@ -21,26 +21,21 @@ Asegura el perímetro descargando el proyecto y verificando que la línea base c
 
 1. **Clona el repositorio y accede al directorio:**
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   cd avengers-core
+   git clone https://github.com/KevinBH05/Doomsday_Operation.git
+   cd Doomsday_Operation
+   cd avengers_core_doomsday
    ```
 
 2. **Ejecuta los tests iniciales:**
    ```bash
    # Windows (PowerShell)
-   .\mvnw.cmd test
-
-   # Linux / macOS
-   ./mvnw test
+   .\mvnw.cmd clean test
    ```
 
 3. **Inspecciona el banner de telemetría actual:**
    ```bash
    # Windows (PowerShell)
    .\mvnw.cmd clean package -DskipTests; java -jar target\avengers-core-1.8.0-LEGACY.jar
-
-   # Linux / macOS
-   ./mvnw clean package -DskipTests && java -jar target/avengers-core-1.8.0-LEGACY.jar
    ```
 
 ---
@@ -54,7 +49,6 @@ Un movimiento en falso podría apagar los reactores. Simula la migración sin al
    .\mvnw.cmd rewrite:dryRun
    ```
 3. **Inspecciona el parche generado** en `target/rewrite/rewrite.patch` para evaluar el impacto antes de aplicar cambios.
-   > ⚠️ **Nota importante:** Guarda una copia de `target/rewrite/rewrite.patch` en una ubicación segura ahora, ya que ejecutando `mvn clean` más adelante se eliminará la carpeta `target/`.
 
 ---
 
@@ -72,7 +66,7 @@ Con el diagnóstico validado, ejecuta la reconstrucción automática del código
 3. **Valida la integridad del sistema** pasando la batería de tests migrados y comprobando el nuevo banner de estado:
    ```bash
    .\mvnw.cmd test
-   .\mvnw.cmd clean package -DskipTests; java -jar target\avengers-core-1.8.0-LEGACY.jar
+   .\mvnw.cmd package -DskipTests; java -jar target\avengers-core-1.8.0-LEGACY.jar
    ```
 
 ---
